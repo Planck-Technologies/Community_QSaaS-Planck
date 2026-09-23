@@ -1,0 +1,17 @@
+[
+  {
+    "slide": 1,
+    "reference": "01_quark_que_es.png",
+    "prompt": "Edit this exact square Instagram slide. Keep cream #fffaec background, dark gray #3d3d3d Lora serif typography, teal #578e7e, the exact Planck logo in upper right and header PLANCK / LAB NOTES, bottom PLANCK TECHNOLOGIES and 01 / 03. Remove the pill '01 · QUÉ ES' entirely. Keep the large two-line title 'Quark\\nCompiler'. Replace the middle Spanish description with EXACT English text 'Simplifies quantum circuits\\nbefore they reach the hardware.' Remove the entire lower beige card and all its text ('La idea...', 'Menos puertas...', 'El mismo...'). In that lower area place a tasteful simple small hand-drawn teal illustration of a quantum circuit: two horizontal qubit wires with a few square gates and connected dots, minimal editorial scientific doodle, no labels or additional text. Only title and description as main copy. Preserve elegant spacing and brand. Output one square slide, not mockup."
+  },
+  {
+    "slide": 2,
+    "reference": "02_quark_como_funciona.png",
+    "prompt": "Translate this exact square Instagram slide into English. Preserve the layout, dark #3d3d3d background, cream Lora serif typography, teal circuit diagram, exact Planck logo at top right, header PLANCK / LAB NOTES, footer PLANCK TECHNOLOGIES and 02 / 03. Remove the top pill '02 · CÓMO FUNCIONA' entirely, with no replacement. Title EXACT 'Finds what\\ncan go.' Description EXACT 'Cancels redundant gates and\\nmerges compatible rotations.' Diagram caption EXACT 'EXAMPLE · TWO INVERSE GATES'. Keep mathematical diagram X · X → I intact, with two square X gates, and replace bottom diagram text with EXACT 'X followed by X = identity'. No Spanish anywhere. One square final slide."
+  },
+  {
+    "slide": 3,
+    "reference": "03_quark_donde_encaja.png",
+    "prompt": "Translate this exact square Instagram slide into English. Preserve cream #fffaec background, dark #3d3d3d Lora serif typography, teal #578e7e, exact Planck logo top right, header PLANCK / LAB NOTES, footer PLANCK TECHNOLOGIES and 03 / 03. Remove top pill '03 · DÓNDE ENCAJA' entirely, no replacement. Title EXACT 'Before the\\nhardware.' Description EXACT 'Quark optimizes the circuit.\\nThe provider adapts it to its QPU.' Preserve bottom workflow card with highlighted Quark row and four numbered steps: '01  QASM circuit', '02  Quark', '03  Provider transpiler', '04  QPU'. Replace the broken square glyphs on the right with small clearly drawn downward arrows connecting the first three rows toward the next. No Spanish text. One square final slide."
+  }
+]
