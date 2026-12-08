@@ -16,7 +16,7 @@ import { QUANTUM_TEMPLATES } from "@/lib/constants"
 
 // ── Execution history deletion-tracking helpers (localStorage) ────────────
 // These prevent server rows from "coming back" after a user deletes them,
-// even when a different Vercel lambda instance still has them in its SQLite.
+// even when a different server instance still has them in its SQLite.
 const EXEC_CACHE_KEY = "planck_exec_cache"
 const CLEARED_BEFORE_KEY = "planck_exec_cleared_before"
 const DELETED_IDS_KEY = "planck_exec_deleted_ids"
@@ -215,7 +215,7 @@ export default function SettingsPage() {
 
   // Loads execution history by merging /api/dashboard/data (server SQLite rows)
   // with planck_exec_cache (localStorage), exactly like the dashboard does.
-  // This survives Vercel ephemeral SQLite cold-starts and includes SDK runs.
+  // This survives ephemeral SQLite cold-starts and includes SDK runs.
   const loadExecutionHistory = async () => {
     setIsLoadingHistory(true)
     try {

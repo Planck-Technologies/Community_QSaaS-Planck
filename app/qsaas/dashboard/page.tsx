@@ -48,8 +48,8 @@ interface DashboardStats {
 }
 
 // ── Execution cache helpers ────────────────────────────────────────────────
-// SQLite on Vercel is stored in /tmp (set via vercel.json DB_DIR), which is
-// ephemeral: it's wiped on every cold start.  These helpers use localStorage
+// The SQLite file location is configurable (DB_DIR env). On ephemeral
+// filesystems it can be wiped on every cold start. These helpers use localStorage
 // as a persistent fallback so authenticated users keep their history across
 // server restarts without requiring an external database.
 const EXEC_CACHE_KEY = "planck_exec_cache"
@@ -98,7 +98,7 @@ function mergeExecRows(serverRows: ExecutionRow[], cachedRows: ExecutionRow[]): 
   const serverIds = new Set(serverRows.map((r) => r.id))
   const extra = cachedRows.filter((r) => !serverIds.has(r.id))
   // Apply deletion filter so rows deleted in Settings don't reappear from a
-  // different Vercel lambda that still has them in its ephemeral SQLite.
+  // different server instance that still has them in its ephemeral SQLite.
   const merged = applyDeletedFilter([...serverRows, ...extra])
   merged.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
   return merged
@@ -177,7 +177,7 @@ export default function DashboardPage() {
   useEffect(() => { if (liveEnabled && !isGuest) loadAllRef.current() }, [liveEnabled, isGuest])
 
   // Periodic fallback re-fetch every 10 s while live mode is on.
-  // Covers the case where SSE is connected to a different Vercel function
+  // Covers the case where SSE is connected to a different server
   // instance than the one handling SDK writes.
   useEffect(() => {
     if (!liveEnabled || isGuest) return
@@ -203,7 +203,7 @@ export default function DashboardPage() {
       const data = await res.json()
       const serverRows: ExecutionRow[] = data.logs || []
 
-      // Merge with localStorage cache to survive Vercel cold-start DB wipes.
+      // Merge with localStorage cache to survive cold-start DB wipes.
       // Server rows take priority for IDs that exist in both; cache fills in
       // rows that the server lost after a cold start.
       const cachedRows = readExecCache()

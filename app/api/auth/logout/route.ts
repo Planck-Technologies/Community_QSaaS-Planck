@@ -4,7 +4,8 @@ import { ensureDbUser } from '@/lib/db/ensure-user'
 
 export async function POST(request: NextRequest) {
   // Self-heal before clearing the cookie so the user/profile rows survive
-  // in SQLite for subsequent re-login (critical after Vercel cold starts).
+  // in SQLite for subsequent re-login (critical after cold starts on
+  // ephemeral filesystems).
   try {
     const token = request.cookies.get('auth-token')?.value
     if (token) {

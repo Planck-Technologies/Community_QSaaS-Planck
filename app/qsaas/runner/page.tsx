@@ -171,7 +171,7 @@ export default function RunnerPage() {
   }, [syntheticRunning])
 
   // ── SDK live: periodic polling fallback ────────────────────────────────────
-  // SSE only sees rows written to the SAME Vercel lambda instance. SDK calls
+  // SSE only sees rows written to the SAME server instance. SDK calls
   // often land on a different instance, so we poll /api/dashboard/data every
   // 3 s as a cross-instance fallback. New rows are fed into initialLiveRows
   // → useLiveExecutions merges them → liveRows updates → results + charts refresh.
@@ -798,7 +798,7 @@ const adaptiveShots = calculateAdaptiveShots({
       }
 
       // Persist this execution to localStorage so the dashboard shows it after
-      // a server cold-start (Vercel ephemeral /tmp SQLite is wiped between instances).
+      // a server cold-start (an ephemeral SQLite file is wiped between instances).
       try {
         const execRow = resultToRow(
           { ...baseResults, _liveJobId: simulateData.execution_id || `manual-${Date.now()}` },

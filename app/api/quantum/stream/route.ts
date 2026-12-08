@@ -113,7 +113,7 @@ export async function GET(req: NextRequest) {
         }
       }, 500)
 
-      // Auto-close before hard Vercel timeout
+      // Auto-close before the platform's hard timeout
       setTimeout(() => {
         clearInterval(kaInterval)
         clearInterval(pollInterval)

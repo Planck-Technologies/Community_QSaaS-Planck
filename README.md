@@ -21,7 +21,7 @@
 10. [API Reference](#10-api-reference)
 11. [Python SDK](#11-python-sdk)
 12. [Billing & Pricing Plans](#12-billing--pricing-plans)
-13. [Deployment (Vercel)](#13-deployment-vercel)
+13. [Deployment](#13-deployment)
 14. [Local Development](#14-local-development)
 15. [Environment Variables](#15-environment-variables)
 16. [Subsystem Dependencies Map](#16-subsystem-dependencies-map)
@@ -51,7 +51,7 @@ Planck-QSaaS is the **production SaaS platform** for Planck Technologies. It exp
 
 ```
 ┌────────────────────────────────────────────────────────────────────┐
-│                        Next.js 16 App (Vercel)                     │
+│                        Next.js 16 App (Docker)                     │
 │                                                                    │
 │  ┌─────────────┐   ┌──────────────────┐   ┌────────────────────┐  │
 │  │  Landing /  │   │  Auth pages      │   │  QSaaS app         │  │
@@ -78,7 +78,7 @@ Planck-QSaaS is the **production SaaS platform** for Planck Technologies. It exp
 │                             │                                      │
 │  ┌──────────────────────────▼───────────────────────────────────┐ │
 │  │                  SQLite (better-sqlite3)                      │ │
-│  │            /tmp/planck.db  (ephemeral on Vercel)             │ │
+│  │            planck.db  (persistent volume / configurable)       │ │
 │  │    users · profiles · circuits · executions · api_keys       │ │
 │  └──────────────────────────────────────────────────────────────┘ │
 └────────────────────────────────────────────────────────────────────┘
@@ -101,14 +101,14 @@ Planck-QSaaS is the **production SaaS platform** for Planck Technologies. It exp
 | Framework | **Next.js** App Router | 16.1.6 |
 | Runtime | **React** | 19.2.1 |
 | Language | **TypeScript** | strict mode |
-| Database | **SQLite** via `better-sqlite3` | ephemeral on Vercel `/tmp` |
+| Database | **SQLite** via `better-sqlite3` | persistent volume, configurable path |
 | Styling | **Tailwind CSS** + `shadcn/ui` | Radix UI primitives |
 | Auth | **JWT** (custom, `jose`) + cookie | 7-day expiry, self-healing |
 | AI | **Vercel AI SDK** + OpenAI | quantum circuit assistant |
 | Charts | **Chart.js** + `react-chartjs-2` | execution dashboards |
 | Animations | **Lottie**, Tailwind animations | landing page |
 | Package manager | **pnpm** | |
-| Deployment | **Vercel** | `vercel.json` configured |
+| Deployment | **Docker container** (Railway) | standalone Next.js output |
 | Testing | **Vitest** | `__tests__/` directory |
 | Native layer | **C++17** (g++ / clang++) | circuit generation + transpilation |
 | Python SDK | **planck_sdk** (PyPI) | zero-dependency |
@@ -163,7 +163,6 @@ Repo/
 ├── public/                 # Static assets (images, icons)
 ├── __tests__/              # Vitest integration tests
 ├── next.config.mjs         # Next.js config (Turbopack, unoptimized images)
-├── vercel.json             # Vercel deployment config (DB_DIR=/tmp)
 ├── tsconfig.json           # TypeScript config (strict, path aliases)
 └── vitest.config.ts        # Vitest config
 ```
@@ -213,7 +212,7 @@ Four summary stat cards (total runs, avg success rate, avg runtime, avg qubits) 
 Live data flows:
 - On mount: fetches `/api/dashboard/data` for aggregate stats and `/api/quantum/executions` for the full history
 - SSE via `useLiveExecutions` appends new rows in real time
-- `localStorage` cache `planck_exec_cache` (up to 100 rows) survives Vercel cold-start DB wipes
+- `localStorage` cache `planck_exec_cache` (up to 100 rows) survives cold-start DB wipes
 
 ##### `app/qsaas/billing/page.tsx` — Billing
 
@@ -501,7 +500,7 @@ Browser                        Server (API Routes)             SQLite
   │   (SDK / programmatic access)    │── ApiKeys.findByKey() ─────▶
 ```
 
-**Cold-start self-healing:** SQLite on Vercel lives in `/tmp` and is wiped on every cold start. `selfHealFromJWT()` in `lib/auth-utils.ts` re-creates `users` and `profiles` rows from the JWT payload (`ph` claim = SHA-256 password hash), keeping users logged in across deploys.
+**Cold-start self-healing:** if the SQLite file is lost (ephemeral filesystem, container recreation), `selfHealFromJWT()` in `lib/auth-utils.ts` re-creates `users` and `profiles` rows from the JWT payload (`ph` claim = SHA-256 password hash), keeping users logged in across restarts.
 
 ---
 
@@ -606,7 +605,7 @@ Digital twins appear as tabs in the dashboard. The `circuit_data` JSON column in
 2. **Recommendation**: looks up past executions with similar feature vectors, suggests shots/backend/mitigation with a confidence score
 3. **Recording**: every completed execution is logged, improving future recommendations
 
-On Vercel the C++ binary path is bypassed — pure TypeScript heuristics are used. The C++ path is intended for self-hosted deployments.
+On hosts without compiled binaries the C++ path is bypassed — pure TypeScript heuristics are used. The C++ path is intended for container/self-hosted deployments where compiling binaries is possible.
 
 ### C++ Circuit Generator (`scripts/generate_circuit.cpp`)
 
@@ -702,23 +701,14 @@ Stripe is scaffolded (`NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_SECRET_KEY`)
 
 ---
 
-## 13. Deployment (Vercel)
+## 13. Deployment
 
-`vercel.json`:
-```json
-{
-  "buildCommand": "pnpm run build",
-  "installCommand": "pnpm install",
-  "framework": "nextjs",
-  "env": { "NEXT_TELEMETRY_DISABLED": "1", "DB_DIR": "/tmp" }
-}
-```
+This community edition ships no deployment config of its own. The production platform lives in the private `internal_qsaas-planck` repo, deployed as a Docker container on Railway (multi-stage `node:22-alpine` Dockerfile, Next.js `output: 'standalone'`, persistent volume for SQLite, healthcheck at `/api/health`).
 
 **Key notes:**
-- `DB_DIR=/tmp` → SQLite is ephemeral. Self-healing JWT keeps users logged in across cold starts.
-- `git.deploymentEnabled: false` → manual deploys only via `vercel deploy`.
-- Images are `unoptimized: true` to avoid Vercel Image Optimization quota.
-- C++ binaries are not compiled on Vercel — all paths fall back to TypeScript automatically.
+- SQLite path is configurable via env (`DB_DIR`, default `./.data`); self-healing JWT keeps users logged in even if the DB filesystem is ephemeral.
+- Images are `unoptimized: true` for portability across hosts.
+- C++ binaries are compiled at container build time; when absent, all paths fall back to TypeScript automatically.
 
 **Production URL:** `https://plancktechnologies.xyz`
 

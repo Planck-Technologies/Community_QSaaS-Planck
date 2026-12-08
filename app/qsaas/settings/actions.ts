@@ -78,7 +78,7 @@ export async function updateUserAccount(data: {
   const newOccupation = data.occupation !== undefined ? data.occupation : undefined
   const newStayLoggedIn = data.stay_logged_in !== undefined ? data.stay_logged_in : undefined
 
-  // Persist to DB if available (local dev). Non-fatal on Vercel where SQLite is ephemeral.
+  // Persist to DB if available (local dev). Non-fatal when SQLite is ephemeral.
   try {
     // Ensure user row exists before writing profile updates
     ensureDbUser(payload)
@@ -152,7 +152,7 @@ export async function generateApiKey() {
     ApiKeys.create(payload.userId, "Default Key", key)
     console.log('[SETTINGS] API key generated for user', payload.userId)
 
-    // Embed the key in the JWT so it survives Vercel cold-starts
+    // Embed the key in the JWT so it survives cold-starts of an ephemeral DB
     await reissueToken(payload, { apiKey: key })
 
     return { success: true, apiKey: key }

@@ -26,7 +26,7 @@ export async function POST(request: NextRequest) {
 
     // ── Self-heal: if a valid JWT exists (e.g. from another tab), ensure
     // the user row is in SQLite so password verification can succeed even
-    // after a Vercel cold start that wiped /tmp.
+    // after a cold start that wiped an ephemeral DB filesystem.
     try {
       const existingToken = request.cookies.get('auth-token')?.value
       if (existingToken) {

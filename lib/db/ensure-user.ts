@@ -60,7 +60,7 @@ export function ensureDbUser(payload: JWTPayload): string {
 
   // ── 3. api_keys row (from JWT `ak` claim) ────────────────────
   // When the user generates an API key we embed it in the JWT so it
-  // survives Vercel cold-starts that wipe /tmp SQLite.
+  // survives cold-starts that wipe an ephemeral SQLite file.
   if (payload.ak) {
     const existingKey = db
       .prepare('SELECT id FROM api_keys WHERE user_id = ? AND key = ?')

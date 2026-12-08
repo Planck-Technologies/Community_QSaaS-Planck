@@ -21,7 +21,7 @@ export interface JWTPayload {
   stayLoggedIn?: boolean
   /** SHA-256 hash of password — stored in JWT for self-healing after ephemeral DB loss */
   ph?: string
-  /** Active API key — stored in JWT so it survives ephemeral DB wipes on Vercel */
+  /** Active API key — stored in JWT so it survives ephemeral DB wipes */
   ak?: string
   iat: number
   exp: number
