@@ -12,8 +12,9 @@ report — **no code required**. Budget about 10 minutes.
 2. Sign up with your email, or continue as a guest to look around first
    (guest sessions are limited; create an account to keep your twins).
 
-After your first sign-in from the landing page, a short 4-card introduction
-plays once. You can skip it with **Esc** and replay it later from
+Each time you cross from the landing into the platform, a short animated
+introduction plays while your data loads (it may finish early — that's by
+design). You can skip it with **Esc** and replay it later from
 **Settings → Preferences → Welcome tutorial**.
 
 ## 2. Create your first twin
