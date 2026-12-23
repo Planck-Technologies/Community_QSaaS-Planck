@@ -62,6 +62,23 @@ print(run["kpis"])
 👉 Inputs, outputs, KPIs and labeling per vertical:
 **[docs/finance-twins.md](docs/finance-twins.md)**
 
+## Architecture at a glance
+
+One deployable unit, four layers — the web UI and the Python SDK share the
+same API, so they can never drift apart:
+
+```
+Browser / Python SDK
+       │  HTTP + SSE
+       ▼
+Next.js app (UI + API)  →  business logic (twins, baselines, labels)
+                         →  SQLite persistence + optional native C++ fast paths
+```
+
+Every run is benchmarked against a naive baseline and every number is
+labeled (Measured / Synthetic / Projection). The full tour:
+**[docs/architecture.md](docs/architecture.md)**
+
 ## Measured, not promised
 
 We don't publish marketing multipliers. The current, reproducible numbers for
@@ -81,7 +98,9 @@ yourself.
 
 - 🚀 [Getting started with the web UI](docs/getting-started-ui.md)
 - 🐍 [Getting started with the Python SDK](docs/getting-started-sdk.md)
+- 📚 [Tutorials](docs/tutorials.md)
 - 💹 [Finance twins in depth](docs/finance-twins.md)
+- 🏗️ [Architecture tour](docs/architecture.md)
 - 🛠️ [Developer documentation (this repository)](docs/development.md)
 
 ## License
