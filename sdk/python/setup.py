@@ -12,7 +12,7 @@ try:
     with open("README.md", "r", encoding="utf-8") as f:
         long_description = f.read()
 except FileNotFoundError:
-    long_description = "Planck Quantum SDK - Python client for quantum circuit simulation"
+    long_description = "Planck SDK - Python client for the Planck decision-intelligence platform"
 
 setup(
     name="planck_sdk",
@@ -22,10 +22,10 @@ setup(
     description="Lightweight Python SDK for Planck Quantum Digital Twins Platform",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/HectorNaaa/Planck-QSaaS",
+    url="https://github.com/Planck-Technologies/Community_QSaaS-Planck",
     project_urls={
-        "Documentation": "https://github.com/HectorNaaa/Planck-QSaaS/tree/main/sdk/python",
-        "Bug Tracker": "https://github.com/HectorNaaa/Planck-QSaaS/issues",
+        "Documentation": "https://github.com/Planck-Technologies/Community_QSaaS-Planck/tree/main/sdk/python",
+        "Bug Tracker": "https://github.com/Planck-Technologies/Community_QSaaS-Planck/issues",
         "Platform": "https://plancktechnologies.xyz",
     },
     packages=["planck_sdk"],

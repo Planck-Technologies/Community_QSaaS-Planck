@@ -81,8 +81,8 @@ with the [Python SDK](getting-started-sdk.md).
 
 ## What's next
 
-- 🐍 [Getting started with the Python SDK](getting-started-sdk.md)
-- 💹 [Finance twins in depth](finance-twins.md)
+- [Getting started with the Python SDK](getting-started-sdk.md)
+- [Finance twins in depth](finance-twins.md)
 
 > **Disclaimer.** Planck's *quantum-inspired* route is **classical
 > computation**, always labeled as such. Planck does not claim quantum

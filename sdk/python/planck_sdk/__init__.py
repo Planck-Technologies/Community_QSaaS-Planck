@@ -29,7 +29,7 @@ Get your API key at:
 
 __version__ = "1.0.0"
 __author__ = "Planck Technologies"
-__github__ = "https://github.com/HectorNaaa/Planck-QSaaS"
+__github__ = "https://github.com/Planck-Technologies/Community_QSaaS-Planck"
 
 from .client import PlanckUser
 from .circuit import QuantumCircuit, CircuitBuildOptions

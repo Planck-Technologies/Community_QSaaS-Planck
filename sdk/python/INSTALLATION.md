@@ -63,8 +63,8 @@ print(f"Counts: {result.counts}")
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/HectorNaaa/Planck-QSaaS.git
-   cd Planck-QSaaS/sdk/python
+   git clone https://github.com/Planck-Technologies/Community_QSaaS-Planck.git
+   cd Community_QSaaS-Planck/sdk/python
    ```
 
 2. **Install in development mode**:
@@ -90,7 +90,7 @@ print(f"Counts: {result.counts}")
 
 2. **Build the package**:
    ```bash
-   cd Planck-QSaaS/sdk/python
+   cd Community_QSaaS-Planck/sdk/python
    python -m build
    ```
 

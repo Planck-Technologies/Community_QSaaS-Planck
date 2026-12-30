@@ -1,6 +1,6 @@
 # Planck SDK for Python
 
-Official lightweight Python SDK for the Planck Quantum Digital Twins Platform.  
+Official lightweight Python SDK for the Planck decision-intelligence platform.  
 **Zero dependencies** - uses only Python standard library.
 
 ## Installation
@@ -14,7 +14,7 @@ pip install planck_sdk
 ### From GitHub (Development)
 
 ```bash
-pip install git+https://github.com/HectorNaaa/Planck-QSaaS.git#subdirectory=sdk/python
+pip install git+https://github.com/Planck-Technologies/Community_QSaaS-Planck.git#subdirectory=sdk/python
 ```
 
 ### Google Colab / Jupyter Notebook
@@ -307,5 +307,5 @@ The SDK implements several security measures:
 ## Support
 
 - Platform: https://plancktechnologies.xyz
-- GitHub: https://github.com/HectorNaaa/Planck-QSaaS
+- GitHub: https://github.com/Planck-Technologies/Community_QSaaS-Planck
 - Email: hello@plancktechnologies.xyz

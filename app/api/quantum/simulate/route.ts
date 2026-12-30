@@ -118,7 +118,7 @@ export async function POST(request: NextRequest) {
             storage_limit_exceeded: true,
             used_mb: (usedBytes / 1_048_576).toFixed(2),
             error:
-              "Execution history storage limit reached (50 MB). Please delete some execution history in QSaaS → Settings → Execution History & Storage to free space, then try again.",
+              "Execution history storage limit reached (50 MB). Please delete some execution history in Settings → Execution History & Storage to free space, then try again.",
           },
           { status: 429 }
         )

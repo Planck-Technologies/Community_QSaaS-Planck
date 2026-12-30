@@ -39,7 +39,7 @@ def example_list_twins():
     """
     twins = user.list_digital_twins()
     if not twins:
-        print("[digital twins] none found — create one in the QSaaS Runner UI.")
+        print("[digital twins] none found — create one in the platform Runner UI.")
         return
     for t in twins:
         print(f"  {t['id']}  {t['name']:30s}  created: {t['created_at'][:10]}")

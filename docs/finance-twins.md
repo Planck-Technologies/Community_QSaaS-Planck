@@ -133,6 +133,6 @@ exact classical baseline is always shown next to it.
 
 ## See also
 
-- 🚀 [Getting started with the web UI](getting-started-ui.md)
-- 🐍 [Getting started with the Python SDK](getting-started-sdk.md)
-- 📊 [Planck-Lab — public benchmark suite](https://github.com/Planck-Technologies/Planck-Lab)
+- [Getting started with the web UI](getting-started-ui.md)
+- [Getting started with the Python SDK](getting-started-sdk.md)
+- [Planck-Lab — public benchmark suite](https://github.com/Planck-Technologies/Planck-Lab)

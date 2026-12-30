@@ -1,15 +1,15 @@
-﻿# Planck-QSaaS — Internal Repository Documentation
+﻿# Planck SaaS — Community Repository Documentation
 
-> **Private — Planck Technologies**
-> Hybrid Quantum Digital Twins · SaaS Platform · Internal Monorepo
+> **Community edition — Planck Technologies**
+> Decision-Intelligence Digital Twins · SaaS Platform · Simplified replica of the production architecture
 
-<img width="2669" height="585" alt="Planck QSaaS Banner" src="https://github.com/user-attachments/assets/beea1cff-1c81-481a-a95e-e47b2f834d85" />
+<img width="2669" height="585" alt="Planck Banner" src="https://github.com/user-attachments/assets/beea1cff-1c81-481a-a95e-e47b2f834d85" />
 
 ---
 
 ## Table of Contents
 
-1. [What is Planck-QSaaS?](#1-what-is-planck-qsaas)
+1. [What is Planck?](#1-what-is-planck)
 2. [Architecture at a Glance](#2-architecture-at-a-glance)
 3. [Tech Stack](#3-tech-stack)
 4. [Repository Structure](#4-repository-structure)
@@ -29,9 +29,9 @@
 
 ---
 
-## 1. What is Planck-QSaaS?
+## 1. What is Planck?
 
-Planck-QSaaS is the **production SaaS platform** for Planck Technologies. It exposes quantum computing infrastructure as an easy-to-use web application and REST API, removing the need for researchers, engineers and companies to manage their own quantum hardware or simulators.
+Planck is the **decision-intelligence SaaS platform** from Planck Technologies. It is vertical-agnostic by design: users bring operational data, and the platform builds digital twins that measure, benchmark and optimize decisions. The first production vertical is treasury & markets finance; the platform also exposes hybrid quantum computing infrastructure (simulated backends and quantum-inspired solvers) as an easy-to-use web application and REST API, removing the need for researchers, engineers and companies to manage their own simulators.
 
 **Core value propositions:**
 
@@ -54,7 +54,7 @@ Planck-QSaaS is the **production SaaS platform** for Planck Technologies. It exp
 │                        Next.js 16 App (Docker)                     │
 │                                                                    │
 │  ┌─────────────┐   ┌──────────────────┐   ┌────────────────────┐  │
-│  │  Landing /  │   │  Auth pages      │   │  QSaaS app         │  │
+│  │  Landing /  │   │  Auth pages      │   │  SaaS app          │  │
 │  │  Marketing  │   │  /auth/login     │   │  /qsaas/...        │  │
 │  │  app/page   │   │  /auth/sign-up   │   │  runner, dashboard │  │
 │  └─────────────┘   │  /auth/callback  │   │  billing, settings │  │
@@ -284,7 +284,7 @@ Browses `QUANTUM_TEMPLATES` from `lib/constants.ts`. Clicking "Use Template" rou
 | `guest-banner.tsx` | Top banner for unauthenticated users. Exposes `useIsGuest()` hook. |
 | `theme-provider.tsx` | `next-themes` wrapper. |
 | `language-selector.tsx` | Dropdown to switch app language. |
-| `page-header.tsx` | Reusable page title + description header inside the QSaaS app. |
+| `page-header.tsx` | Reusable page title + description header inside the SaaS app. |
 | `error-boundary.tsx` | React error boundary wrapping critical sections. |
 
 ---

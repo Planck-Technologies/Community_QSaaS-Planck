@@ -9,7 +9,7 @@ Recommended Installation:
     pip install planck_sdk
 
 Alternative (from GitHub):
-    pip install git+https://github.com/HectorNaaa/Planck-QSaaS.git#subdirectory=sdk/python
+    pip install git+https://github.com/Planck-Technologies/Community_QSaaS-Planck.git#subdirectory=sdk/python
 
 After installation:
     from planck_sdk import PlanckUser
@@ -38,7 +38,7 @@ def install_from_pypi():
 def install_from_github():
     """Install SDK directly from GitHub."""
     print("Installing Planck SDK from GitHub...")
-    url = "git+https://github.com/HectorNaaa/Planck-QSaaS.git#subdirectory=sdk/python"
+    url = "git+https://github.com/Planck-Technologies/Community_QSaaS-Planck.git#subdirectory=sdk/python"
     try:
         subprocess.check_call([sys.executable, "-m", "pip", "install", url, "-q"])
         print("Planck SDK installed successfully!")

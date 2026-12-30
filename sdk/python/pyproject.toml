@@ -5,14 +5,14 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "planck_sdk"
 version = "1.0.0"
-description = "Lightweight Python SDK for Planck Quantum Digital Twins Platform"
+description = "Lightweight Python SDK for the Planck decision-intelligence platform"
 readme = "README.md"
 requires-python = ">=3.8"
 license = "MIT"
 authors = [
     {name = "Planck Technologies", email = "hello@plancktechnologies.xyz"}
 ]
-keywords = ["quantum", "quantum-computing", "digital-twins", "simulation", "qasm", "planck"]
+keywords = ["decision-intelligence", "digital-twins", "saas", "quantum", "quantum-computing", "simulation", "planck"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -32,9 +32,9 @@ dependencies = []
 
 [project.urls]
 Homepage = "https://www.plancktechnologies.xyz"
-Documentation = "https://github.com/HectorNaaa/Planck-QSaaS/tree/main/sdk/python"
-Repository = "https://github.com/HectorNaaa/Planck-QSaaS"
-"Bug Tracker" = "https://github.com/HectorNaaa/Planck-QSaaS/issues"
+Documentation = "https://github.com/Planck-Technologies/Community_QSaaS-Planck/tree/main/sdk/python"
+Repository = "https://github.com/Planck-Technologies/Community_QSaaS-Planck"
+"Bug Tracker" = "https://github.com/Planck-Technologies/Community_QSaaS-Planck/issues"
 
 [project.optional-dependencies]
 dev = [
